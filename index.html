@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Discovery App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header với toggle dark/light mode -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>Movie Discovery</h1>
+            </div>
+            <div class="header-controls">
+                <div class="theme-toggle">
+                    <span class="theme-label">Light</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="theme-label">Dark</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal cho chi tiết phim -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="movie-modal" id="movie-modal">
+        <div class="modal-header">
+            <h2 id="modal-title">Movie Title</h2>
+            <button class="close-modal" id="close-modal">&times;</button>
+        </div>
+        <div class="modal-content">
+            <div class="modal-poster">
+                <img id="modal-poster" src="" alt="Movie Poster">
+            </div>
+            <div class="modal-details">
+                <div class="detail-row">
+                    <span class="detail-label">Năm:</span>
+                    <span id="modal-year" class="detail-value"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Đạo diễn:</span>
+                    <span id="modal-director" class="detail-value"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Diễn viên:</span>
+                    <span id="modal-actors" class="detail-value"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Thể loại:</span>
+                    <span id="modal-genres" class="detail-value"></span>
+                </div>
+                <div class="detail-row full-width">
+                    <span class="detail-label">Mô tả:</span>
+                    <p id="modal-description" class="detail-value"></p>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Đánh giá:</span>
+                    <div class="rating">
+                        <span id="modal-rating" class="rating-value"></span>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container main-container">
+        <!-- Sidebar với bộ lọc -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3><i class="fas fa-search"></i> Tìm kiếm phim</h3>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Nhập tên phim...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-filter"></i> Lọc theo thể loại</h3>
+                <div class="filter-controls">
+                    <button class="filter-btn" id="select-all">Chọn tất cả</button>
+                    <button class="filter-btn" id="clear-all">Bỏ chọn tất cả</button>
+                </div>
+                <div class="genre-list" id="genre-list">
+                    <!-- Các checkbox sẽ được tạo tự động bằng JS -->
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fas fa-info-circle"></i> Hướng dẫn</h3>
+                <div class="instructions">
+                    <p>• Nhập tên phim để tìm kiếm</p>
+                    <p>• Chọn thể loại để lọc</p>
+                    <p>• Bấm vào thẻ phim để xem chi tiết</p>
+                    <p>• Sử dụng nút trên cùng để đổi chế độ sáng/tối</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content hiển thị danh sách phim -->
+        <section class="main-content">
+            <div class="content-header">
+                <h2>Phim đề xuất</h2>
+                <div class="results-info">
+                    <span id="results-count">Đang tải...</span>
+                </div>
+            </div>
+            
+            <div class="movie-grid" id="movie-grid">
+                <!-- Các thẻ phim sẽ được tạo tự động bằng JS -->
+            </div>
+            
+            <div class="empty-state" id="empty-state">
+                <i class="fas fa-film"></i>
+                <h3>Không tìm thấy phim nào</h3>
+                <p>Hãy thử tìm kiếm với từ khóa khác hoặc chọn thể loại khác</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Movie Discovery App &copy; 2026 - Đề thi Kết thúc học phần Lập trình Web</p>
+            <p class="student-info">MSSV: 123456 - Họ tên: Nguyễn Văn A - Mã đề: EG04</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
